@@ -41,12 +41,24 @@ const readFileSequentially = () => {
   const storyParts = [];
   return fs.readFile(getPath('story-part-1.txt'), 'utf-8')
     .then((part1) => {
+      console.log(part1);
+      storyParts.push(part1);
+      return fs.readFile(getPath('story-part-2.txt'), 'utf-8')
     })
     .then((part2) => {
+      console.log(part2);
+      storyParts.push(part2);
+      return fs.readFile(getPath('story-part-3.txt'), 'utf-8')
     })
     .then((part3) => {
+      console.log(part3);
+      storyParts.push(part3);
+      return fs.readFile(getPath('story-part-4.txt'), 'utf-8')
     })
     .then((part4) => {
+      console.log(part4);
+      storyParts.push(part4);
+      return storyParts.join('\n')
     })
     .catch((err) => {
       console.error(err);
@@ -60,6 +72,20 @@ const readFileSequentially = () => {
 // - Use .then() to join the parts after Promise.all resolves
 // - Don't forget .catch() for error handling!
 const readFilesParallel = () => {
+  const part1 = fs.readFile(getPath('story-part-1.txt'), 'utf-8')
+  const part2 = fs.readFile(getPath('story-part-2.txt'), 'utf-8')
+  const part3 = fs.readFile(getPath('story-part-3.txt'), 'utf-8')
+  const part4 = fs.readFile(getPath('story-part-4.txt'), 'utf-8')
+
+  const storyParts = [part1, part2, part3, part4];
+
+  return Promise.all(storyParts)
+    .then((storyParts) => {
+      return storyParts.join('\n')
+    })
+    .catch((err) => {
+      console.error(err);
+    });
 };
 
 module.exports = {
